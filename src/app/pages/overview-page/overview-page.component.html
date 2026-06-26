@@ -1,0 +1,92 @@
+<section class="page-content">
+  <section id="overview">
+    <app-retro-showcase></app-retro-showcase>
+  </section>
+
+  <section class="featured-section" id="featured-brand">
+    <h2 class="section-title">Featured Partners</h2>
+    <div class="brand-cards-grid">
+      @for (partner of partners; track partner.brandName; let i = $index) {
+        <app-vintage-panel
+          [brandName]="partner.brandName"
+          [brandLogo]="partner.brandLogo"
+          [bonusText]="partner.bonusText"
+          [partnerUrl]="partner.partnerUrl"
+          [cardIndex]="i"
+        />
+      }
+    </div>
+  </section>
+
+  <section class="advantages-section brutal-card" id="features">
+    <h2 class="section-title">Detailed Features & Advantages</h2>
+    <div class="advantages-grid">
+      @for (item of advantages; track item.title) {
+        <div class="advantage-item">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="how-it-works-section" id="how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps-container">
+      @for (step of steps; track step.title) {
+        <div class="step-card brutal-card">
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-description">{{ step.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="reviews-section brutal-card" id="reviews">
+    <h2 class="section-title">User Reviews</h2>
+    <div class="reviews-grid">
+      @for (review of reviews; track review.name) {
+        <div class="review-card">
+          <div class="review-header">
+            <span class="reviewer-name">{{ review.name }}</span>
+            <div class="review-stars">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <span>{{ star <= review.rating ? '★' : '☆' }}</span>
+              }
+            </div>
+          </div>
+          <p class="review-text">"{{ review.text }}"</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq">
+    <h2 class="section-title">Comprehensive FAQ</h2>
+    <div class="faq-list">
+      @for (faq of faqs; track faq.question) {
+        <div class="faq-item brutal-card">
+          <h3 class="faq-question">{{ faq.question }}</h3>
+          <p class="faq-answer">{{ faq.answer }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="responsible-gambling-section brutal-card" id="responsible-gambling">
+    <h2 class="section-title">Responsible Gambling Guide</h2>
+    <div class="rg-content">
+      <p><strong>18+ Only. Please gamble responsibly.</strong></p>
+      <p>Gambling should be an entertaining and enjoyable activity. However, we recognize that for some individuals, gambling can become a problem. We are committed to promoting responsible gambling and providing resources to help those in need.</p>
+      <h3>Tips for Responsible Gambling:</h3>
+      <ul>
+        <li>Set a budget and stick to it. Never gamble with money you cannot afford to lose.</li>
+        <li>Set time limits for your gambling sessions.</li>
+        <li>Do not chase your losses. Accept them as the cost of entertainment.</li>
+        <li>Do not gamble when you are stressed, depressed, or under the influence of alcohol or drugs.</li>
+        <li>Balance gambling with other activities and hobbies.</li>
+      </ul>
+      <p>If you feel that you or someone you know may have a gambling problem, please seek help immediately. There are numerous organizations dedicated to providing support and assistance.</p>
+    </div>
+  </section>
+</section>

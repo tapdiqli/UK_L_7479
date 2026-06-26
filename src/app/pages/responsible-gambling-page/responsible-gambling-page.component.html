@@ -1,0 +1,58 @@
+<section class="page-content">
+  <header class="page-intro brutal-card">
+    <h2 class="section-title">Responsible Gambling Guide</h2>
+    <p class="page-intro-text">{{ intro }}</p>
+    <p class="rg-warning"><strong>18+ Only. Please gamble responsibly.</strong></p>
+  </header>
+
+  <section class="responsible-gambling-section brutal-card">
+    <div class="rg-content">
+      <h3>Our Commitment</h3>
+      <p>Reelmont only lists operators licensed by the UK Gambling Commission. We believe transparency, player protection, and access to support resources are non-negotiable. We never target vulnerable individuals and all our content includes clear safer gambling messaging.</p>
+
+      <h3>Tips for Safer Gambling</h3>
+      <ul>
+        @for (tip of tips; track tip) {
+          <li>{{ tip }}</li>
+        }
+      </ul>
+
+      <h3>Warning Signs of Problem Gambling</h3>
+      <p>If you recognise any of the following in yourself or someone close to you, consider seeking help:</p>
+      <ul>
+        @for (sign of warningSigns; track sign) {
+          <li>{{ sign }}</li>
+        }
+      </ul>
+
+      <h3>Tools Available to You</h3>
+      <div class="rg-tools-grid">
+        @for (tool of tools; track tool.title) {
+          <div class="rg-tool-item">
+            <h4>{{ tool.title }}</h4>
+            <p>{{ tool.description }}</p>
+          </div>
+        }
+      </div>
+
+      <h3>Get Help Now</h3>
+      <p>These organisations provide free, confidential support. You do not have to face gambling problems alone.</p>
+      <div class="rg-help-list">
+        @for (org of helpOrganisations; track org.name) {
+          <div class="rg-help-item brutal-card">
+            <h4>
+              <a [href]="org.url" target="_blank" rel="noopener noreferrer">{{ org.name }}</a>
+            </h4>
+            @if (org.phone) {
+              <p class="rg-help-phone">Helpline: {{ org.phone }}</p>
+            }
+            <p>{{ org.description }}</p>
+          </div>
+        }
+      </div>
+
+      <h3>Underage Gambling</h3>
+      <p>It is illegal for anyone under the age of 18 to gamble in the United Kingdom. Operators use age verification checks during registration. If you suspect a minor is gambling, contact the operator immediately or report it to the Gambling Commission.</p>
+    </div>
+  </section>
+</section>

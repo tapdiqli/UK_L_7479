@@ -1,0 +1,27 @@
+<a [href]="linkUrl" class="vintage-panel-link-wrapper" style="text-decoration: none; color: inherit; display: block;">
+<article class="vintage-panel-wrapper brutal-card">
+  <div class="panel-header">
+    <div class="brand-info">
+      <img [src]="brandLogo" [alt]="brandName + ' Logo'" class="panel-logo" />
+    </div>
+    <div class="rating-container">
+      <div class="rating-score">{{ rating | number:'1.1-1' }}</div>
+      <div class="stars-display">
+        <span *ngFor="let star of getStarArray()" class="star" [class.half]="star === 0.5" [class.empty]="star === 0">
+          ★
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-body">
+    <div class="bonus-box">
+      <p class="bonus-text"><span class="bonus-label">Bonus:</span> {{ bonusText }}</p>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <button class="brutal-btn cta-button">Claim Offer Now</button>
+  </div>
+</article>
+</a>

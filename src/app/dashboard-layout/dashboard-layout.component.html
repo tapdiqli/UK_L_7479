@@ -1,0 +1,86 @@
+<div class="retro-dashboard-container">
+  <header class="mobile-header">
+    <a routerLink="/" class="mobile-logo" (click)="closeMobileMenu()">
+      <img src="assets/reelmont-logo.svg" alt="Reelmont Logo" class="brand-logo" />
+    </a>
+    <button
+      type="button"
+      class="burger-btn"
+      [class.open]="isMobileMenuOpen"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="isMobileMenuOpen"
+      aria-controls="sidebar-nav"
+      aria-label="Toggle navigation"
+    >
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+  </header>
+
+  <div
+    class="mobile-nav-overlay"
+    [class.open]="isMobileMenuOpen"
+    (click)="closeMobileMenu()"
+    aria-hidden="true"
+  ></div>
+
+  <aside class="dashboard-sidebar brutal-card" [class.mobile-open]="isMobileMenuOpen">
+    <div class="logo-container">
+      <a routerLink="/" (click)="closeMobileMenu()">
+        <img src="assets/reelmont-logo.svg" alt="Reelmont Logo" class="brand-logo" />
+      </a>
+    </div>
+    <nav id="sidebar-nav" class="sidebar-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileMenu()">Overview</a>
+      <a routerLink="/features" routerLinkActive="active" (click)="closeMobileMenu()">Features</a>
+      <a routerLink="/how-it-works" routerLinkActive="active" (click)="closeMobileMenu()">How It Works</a>
+      <a routerLink="/reviews" routerLinkActive="active" (click)="closeMobileMenu()">Reviews</a>
+      <a routerLink="/faq" routerLinkActive="active" (click)="closeMobileMenu()">FAQ</a>
+      <a routerLink="/responsible-gambling" routerLinkActive="active" (click)="closeMobileMenu()">Responsible Gambling</a>
+    </nav>
+  </aside>
+
+  <div class="dashboard-content">
+
+    <main class="dashboard-main">
+      <router-outlet></router-outlet>
+    </main>
+
+    <footer class="retro-footer brutal-card">
+      <div class="footer-warning">
+        <h2>18+ Only</h2>
+        <p>You must be 18 years of age or older to use this website. Please gamble responsibly.</p>
+      </div>
+
+      <div class="footer-links">
+        <a routerLink="/terms-and-conditions">Terms & Conditions</a>
+        <a routerLink="/privacy-policy">Privacy Policy</a>
+        <a routerLink="/cookie-policy">Cookie Policy</a>
+      </div>
+
+      <div class="regulatory-signs">
+        <a href="https://www.begambleaware.org" target="_blank" rel="noopener noreferrer">
+          <img src="assets/signs/begambleaware.png" alt="BeGambleAware" class="regulatory-logo">
+        </a>
+        <a href="https://www.gamblingcommission.gov.uk" target="_blank" rel="noopener noreferrer">
+          <img src="assets/signs/gambling-commission.png" alt="Gambling Commission" class="regulatory-logo">
+        </a>
+        <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener noreferrer">
+          <img src="assets/signs/gamcare.png" alt="GamCare" class="regulatory-logo">
+        </a>
+        <a href="https://www.gamstop.co.uk" target="_blank" rel="noopener noreferrer">
+          <img src="assets/signs/gamstop.png" alt="GAMSTOP" class="regulatory-logo">
+        </a>
+        <a href="https://www.raig.org" target="_blank" rel="noopener noreferrer">
+          <img src="assets/signs/raig.png" alt="RAiG" class="regulatory-logo">
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; {{ currentYear }} Reelmont. All rights reserved.</p>
+        <p class="footer-tagline">Keeping the retro spirit alive.</p>
+      </div>
+    </footer>
+  </div>
+</div>

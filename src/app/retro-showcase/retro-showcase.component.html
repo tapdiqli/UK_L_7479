@@ -1,0 +1,48 @@
+<section class="showcase-wrapper">
+  <div class="showcase-bg"></div>
+  <div class="showcase-overlay"></div>
+
+  <div class="showcase-inner">
+    <div class="showcase-main">
+      <div class="showcase-copy">
+        <h1 class="showcase-title">{{ showcaseTitle }}</h1>
+        <p class="showcase-updated">Rankings refreshed on {{ updatedLabel }}</p>
+        <ul class="showcase-highlights">
+          @for (item of highlights; track item) {
+            <li>
+              <span class="highlight-star" aria-hidden="true">★</span>
+              {{ item }}
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="showcase-visual" aria-hidden="true">
+        <div class="visual-coins">
+          <span class="coin coin-1"></span>
+          <span class="coin coin-2"></span>
+          <span class="coin coin-3"></span>
+        </div>
+        <div class="visual-shield">
+          <span class="shield-cross">✚</span>
+        </div>
+        <div class="visual-slot">
+          <span class="slot-crown">♛</span>
+          <span class="slot-display">777</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="showcase-trust-bar">
+      <div class="trust-items">
+        @for (badge of trustBadges; track badge.label) {
+          <span class="trust-item">
+            <span class="trust-icon trust-icon-{{ badge.icon }}"></span>
+            {{ badge.label }}
+          </span>
+        }
+      </div>
+      <span class="showcase-disclosure">18+ · Advertiser Disclosure</span>
+    </div>
+  </div>
+</section>

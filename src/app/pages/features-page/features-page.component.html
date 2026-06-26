@@ -1,0 +1,22 @@
+<section class="page-content">
+  <header class="page-intro brutal-card">
+    <h2 class="section-title">Detailed Features & Advantages</h2>
+    <p class="page-intro-text">{{ intro }}</p>
+    <ul class="page-intro-list">
+      @for (item of highlights; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </header>
+
+  <section class="advantages-section brutal-card">
+    <div class="advantages-grid">
+      @for (item of advantages; track item.title) {
+        <div class="advantage-item">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+</section>

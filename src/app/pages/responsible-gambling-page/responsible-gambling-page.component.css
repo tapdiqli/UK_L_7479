@@ -1,0 +1,82 @@
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.page-intro {
+  text-align: center;
+}
+
+.page-intro-text {
+  max-width: 720px;
+  margin: 0 auto 1rem;
+  color: var(--retro-cream-dark);
+  line-height: 1.7;
+}
+
+.rg-warning {
+  margin: 0;
+  color: var(--retro-gold-light);
+  font-size: 1.05rem;
+}
+
+.rg-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.rg-tool-item {
+  background: var(--retro-black-muted);
+  border: var(--brutal-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.rg-tool-item h4 {
+  color: var(--retro-gold-light);
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.rg-tool-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--retro-cream-dark);
+  line-height: 1.55;
+}
+
+.rg-help-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.rg-help-item h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.rg-help-item h4 a {
+  color: var(--retro-gold-light);
+  text-decoration: none;
+}
+
+.rg-help-item h4 a:hover {
+  text-decoration: underline;
+}
+
+.rg-help-phone {
+  font-weight: 600;
+  color: var(--retro-gold) !important;
+  margin-bottom: 0.4rem !important;
+}
+
+.rg-help-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--retro-cream-dark);
+}

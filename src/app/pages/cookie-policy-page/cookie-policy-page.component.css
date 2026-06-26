@@ -1,0 +1,61 @@
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.page-intro {
+  text-align: center;
+}
+
+.page-intro-text {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--retro-cream-dark);
+  line-height: 1.7;
+}
+
+.page-meta {
+  font-size: 0.85rem;
+  color: var(--retro-gold);
+  margin: 0 0 0.75rem;
+}
+
+.legal-content {
+  line-height: 1.7;
+}
+
+.legal-block {
+  margin-bottom: 2rem;
+}
+
+.legal-block:last-child {
+  margin-bottom: 0;
+}
+
+.legal-block h3 {
+  color: var(--retro-gold-light);
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-block p {
+  margin: 0 0 0.85rem;
+  color: var(--retro-cream-dark);
+  font-size: 0.95rem;
+}
+
+.legal-block p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-block ul {
+  margin: 0 0 0.85rem;
+  padding-left: 1.5rem;
+}
+
+.legal-block li {
+  margin-bottom: 0.4rem;
+  color: var(--retro-cream-dark);
+  font-size: 0.95rem;
+}

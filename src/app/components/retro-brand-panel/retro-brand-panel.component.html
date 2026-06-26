@@ -1,0 +1,50 @@
+<div class="retro-panel-container brutalist-shadow">
+  <div class="panel-header">
+    <div class="logo-wrapper brutalist-border">
+      <img [src]="logoUrl" [alt]="brandName + ' Logo'" class="brand-logo">
+    </div>
+    <div class="brand-info">
+      <h3 class="brand-title">{{ brandName }}</h3>
+      <div class="rating-badge brutalist-border">
+        <span class="rating-score">{{ rating | number:'1.1-1' }}</span>
+        <span class="rating-label">{{ ratingLabel }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-body">
+    <div class="bonus-section brutalist-border">
+      <h4 class="bonus-title">Welcome Offer</h4>
+      <p class="bonus-text">{{ bonusText }}</p>
+    </div>
+
+    <div class="details-grid">
+      <div class="pros-list">
+        <h5 class="list-title">Why Choose Us</h5>
+        <ul>
+          <li *ngFor="let pro of pros">
+            <span class="check-icon">✓</span> {{ pro }}
+          </li>
+        </ul>
+      </div>
+      
+      <div class="features-list">
+        <h5 class="list-title">Highlights</h5>
+        <ul>
+          <li *ngFor="let feature of features">
+            <span class="star-icon">★</span> {{ feature }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <div class="stars-container">
+      <span class="star full" *ngFor="let star of starsArray">★</span>
+      <span class="star half" *ngIf="hasHalfStar">★</span>
+      <span class="star empty" *ngFor="let empty of [1,2,3,4,5].slice(starsArray.length + (hasHalfStar ? 1 : 0))">☆</span>
+    </div>
+    <a [href]="ctaUrl" class="cta-button brutalist-shadow">CLAIM NOW</a>
+  </div>
+</div>

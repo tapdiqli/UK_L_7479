@@ -1,0 +1,31 @@
+<section class="page-content">
+  <header class="page-intro brutal-card">
+    <h2 class="section-title">How It Works</h2>
+    <p class="page-intro-text">{{ intro }}</p>
+  </header>
+
+  <div class="steps-container">
+    @for (step of steps; track step.title) {
+      <div class="step-card brutal-card">
+        <h3 class="step-title">{{ step.title }}</h3>
+        <p class="step-description">{{ step.description }}</p>
+        <ul class="step-details">
+          @for (detail of step.details; track detail) {
+            <li>{{ detail }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+
+  <section class="after-steps brutal-card">
+    <div class="after-steps-grid">
+      @for (block of afterSteps; track block.title) {
+        <div class="after-step-item">
+          <h3>{{ block.title }}</h3>
+          <p>{{ block.text }}</p>
+        </div>
+      }
+    </div>
+  </section>
+</section>

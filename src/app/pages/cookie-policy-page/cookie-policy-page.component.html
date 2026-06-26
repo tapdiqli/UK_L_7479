@@ -1,0 +1,27 @@
+<section class="page-content">
+  <header class="page-intro brutal-card">
+    <h2 class="section-title">Cookie Policy</h2>
+    <p class="page-meta">Last updated: {{ lastUpdated }}</p>
+    <p class="page-intro-text">This policy explains what cookies are, how Reelmont uses them, and how you can manage your preferences.</p>
+  </header>
+
+  <article class="legal-section brutal-card">
+    <div class="legal-content">
+      @for (section of sections; track section.title) {
+        <section class="legal-block">
+          <h3>{{ section.title }}</h3>
+          @for (paragraph of section.paragraphs; track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+          @if (section.list) {
+            <ul>
+              @for (item of section.list; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+        </section>
+      }
+    </div>
+  </article>
+</section>

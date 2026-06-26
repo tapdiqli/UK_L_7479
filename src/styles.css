@@ -1,0 +1,568 @@
+/* ============================================================
+   Reelmont — Global Design System
+   Dark + Gold premium aesthetic
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=Pacifico&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  /* ---- Dark surfaces ---- */
+  --retro-black: #0A0A0A;
+  --retro-black-soft: #121212;
+  --retro-black-muted: #1A1A1A;
+  --retro-black-elevated: #222222;
+  --retro-black-border: #2E2E2E;
+
+  /* ---- Gold accents ---- */
+  --retro-gold: #C5A028;
+  --retro-gold-light: #E2C35A;
+  --retro-gold-deep: #9A7B1A;
+  --retro-gold-muted: rgba(197, 160, 40, 0.12);
+  --retro-gold-glow: rgba(197, 160, 40, 0.25);
+
+  /* ---- Text & light surfaces ---- */
+  --retro-cream: #D4CFC4;
+  --retro-cream-dark: #8A857A;
+  --retro-white: #F5F2EB;
+
+  /* ---- Semantic aliases (used across components) ---- */
+  --retro-orange: var(--retro-gold);
+  --retro-orange-deep: var(--retro-gold-deep);
+  --retro-teal: var(--retro-black-muted);
+  --retro-teal-deep: var(--retro-black-elevated);
+  --retro-yellow: var(--retro-gold-light);
+
+  --orange: var(--retro-gold);
+  --teal: var(--retro-black-muted);
+  --cream: var(--retro-cream);
+  --black: var(--retro-black);
+  --white: var(--retro-white);
+
+  /* ---- Typography ---- */
+  --font-primary: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Archivo Black', 'Space Grotesk', sans-serif;
+  --font-accent: 'Pacifico', cursive;
+  --font-mono: 'Courier Prime', 'Courier New', monospace;
+  --font-main: var(--font-primary);
+
+  /* ---- Borders & shadows ---- */
+  --brutal-border-width: 1px;
+  --brutal-border: var(--brutal-border-width) solid rgba(197, 160, 40, 0.35);
+  --brutal-border-strong: 2px solid var(--retro-gold-deep);
+  --brutal-radius: 12px;
+  --brutal-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --brutal-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --brutal-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.55);
+  --brutal-shadow-gold: 0 0 24px var(--retro-gold-glow);
+
+  /* ---- Transitions ---- */
+  --ease: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  background-color: var(--retro-black);
+  color: var(--retro-cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(197, 160, 40, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(197, 160, 40, 0.04) 0%, transparent 50%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  color: var(--retro-white);
+}
+
+p {
+  margin: 0 0 1rem;
+  color: var(--retro-cream);
+}
+
+a {
+  color: var(--retro-gold-light);
+  text-underline-offset: 3px;
+}
+
+::selection {
+  background: var(--retro-gold);
+  color: var(--retro-black);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ============================================================
+   Card
+   ============================================================ */
+.brutal-card {
+  background-color: var(--retro-black-muted);
+  border: var(--brutal-border);
+  border-radius: var(--brutal-radius);
+  box-shadow: var(--brutal-shadow);
+  padding: 1.75rem;
+  position: relative;
+}
+
+/* ============================================================
+   Button
+   ============================================================ */
+.brutal-btn {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.85rem 1.6rem;
+  background: linear-gradient(135deg, var(--retro-gold) 0%, var(--retro-gold-deep) 100%);
+  color: var(--retro-black);
+  border: 1px solid var(--retro-gold-light);
+  border-radius: 8px;
+  box-shadow: var(--brutal-shadow-sm), var(--brutal-shadow-gold);
+  transition: transform var(--ease), box-shadow var(--ease), filter 0.15s ease;
+}
+
+.brutal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--brutal-shadow), 0 0 32px var(--retro-gold-glow);
+  filter: brightness(1.08);
+}
+
+.brutal-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--brutal-shadow-sm);
+}
+
+.brutal-btn:focus-visible {
+  outline: 2px solid var(--retro-gold-light);
+  outline-offset: 3px;
+}
+
+.brutal-btn.primary-action {
+  background: linear-gradient(135deg, var(--retro-gold) 0%, var(--retro-gold-deep) 100%);
+}
+
+.brutal-btn.secondary-action {
+  background: transparent;
+  color: var(--retro-gold-light);
+  border: 1px solid rgba(197, 160, 40, 0.5);
+  box-shadow: none;
+}
+
+.brutal-btn.secondary-action:hover {
+  background: var(--retro-gold-muted);
+  box-shadow: var(--brutal-shadow-gold);
+}
+
+.brutal-btn.cta-button {
+  background: linear-gradient(135deg, var(--retro-gold-light) 0%, var(--retro-gold) 100%);
+}
+
+/* ============================================================
+   Pill / tag
+   ============================================================ */
+.brutal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(197, 160, 40, 0.4);
+  border-radius: 999px;
+  background: var(--retro-gold-muted);
+  color: var(--retro-gold-light);
+}
+
+/* ============================================================
+   Page section styles (shared across routed pages)
+   ============================================================ */
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--retro-white);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 0.8rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--retro-gold), transparent);
+  border-radius: 2px;
+}
+
+.advantages-section {
+  background-color: var(--retro-black-soft);
+  border: var(--brutal-border);
+}
+
+.advantages-section .section-title {
+  color: var(--retro-white);
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.advantage-item {
+  background-color: var(--retro-black-muted);
+  padding: 1.5rem;
+  border: var(--brutal-border);
+  border-radius: 10px;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.advantage-item:hover {
+  border-color: rgba(197, 160, 40, 0.5);
+  box-shadow: var(--brutal-shadow-gold);
+}
+
+.advantage-item h3 {
+  color: var(--retro-gold-light);
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.advantage-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--retro-cream-dark);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.faq-item {
+  background-color: var(--retro-black-muted);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.faq-item:hover {
+  border-color: rgba(197, 160, 40, 0.45);
+  box-shadow: var(--brutal-shadow-gold);
+}
+
+.faq-question {
+  color: var(--retro-gold-light);
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.faq-answer {
+  margin: 0;
+  color: var(--retro-cream-dark);
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.step-card {
+  background-color: var(--retro-black-muted);
+  color: var(--retro-cream);
+  border: var(--brutal-border);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.step-card:hover {
+  border-color: rgba(197, 160, 40, 0.5);
+  box-shadow: var(--brutal-shadow-gold);
+}
+
+.step-title {
+  color: var(--retro-gold);
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.step-description {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--retro-cream-dark);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.review-card {
+  background-color: var(--retro-black-muted);
+  padding: 1.5rem;
+  border: var(--brutal-border);
+  border-radius: 10px;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.review-card:hover {
+  border-color: rgba(197, 160, 40, 0.45);
+  box-shadow: var(--brutal-shadow-gold);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.reviewer-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--retro-gold-light);
+}
+
+.review-stars {
+  color: var(--retro-gold);
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.review-text {
+  font-style: italic;
+  margin: 0;
+  color: var(--retro-cream-dark);
+}
+
+.responsible-gambling-section {
+  background-color: var(--retro-black-soft);
+  border: var(--brutal-border-strong);
+}
+
+.rg-content {
+  line-height: 1.7;
+}
+
+.rg-content h3 {
+  color: var(--retro-gold-light);
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+}
+
+.rg-content ul {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.rg-content li {
+  margin-bottom: 0.4rem;
+  color: var(--retro-cream-dark);
+}
+
+/* ============================================================
+   Page section styles (shared across routed pages)
+   ============================================================ */
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--retro-white);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 0.8rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--retro-gold), transparent);
+  border-radius: 2px;
+}
+
+.advantages-section {
+  background-color: var(--retro-black-soft);
+  border: var(--brutal-border);
+}
+
+.advantages-section .section-title {
+  color: var(--retro-white);
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.advantage-item {
+  background-color: var(--retro-black-muted);
+  padding: 1.5rem;
+  border: var(--brutal-border);
+  border-radius: 10px;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.advantage-item:hover {
+  border-color: rgba(197, 160, 40, 0.5);
+  box-shadow: var(--brutal-shadow-gold);
+}
+
+.advantage-item h3 {
+  color: var(--retro-gold-light);
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.advantage-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--retro-cream-dark);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.faq-item {
+  background-color: var(--retro-black-muted);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.faq-item:hover {
+  border-color: rgba(197, 160, 40, 0.45);
+  box-shadow: var(--brutal-shadow-gold);
+}
+
+.faq-question {
+  color: var(--retro-gold-light);
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.faq-answer {
+  margin: 0;
+  color: var(--retro-cream-dark);
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.step-card {
+  background-color: var(--retro-black-muted);
+  color: var(--retro-cream);
+  border: var(--brutal-border);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.step-card:hover {
+  border-color: rgba(197, 160, 40, 0.5);
+  box-shadow: var(--brutal-shadow-gold);
+}
+
+.step-title {
+  color: var(--retro-gold);
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.step-description {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--retro-cream-dark);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.review-card {
+  background-color: var(--retro-black-muted);
+  padding: 1.5rem;
+  border: var(--brutal-border);
+  border-radius: 10px;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.review-card:hover {
+  border-color: rgba(197, 160, 40, 0.45);
+  box-shadow: var(--brutal-shadow-gold);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.reviewer-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--retro-gold-light);
+}
+
+.review-stars {
+  color: var(--retro-gold);
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.review-text {
+  font-style: italic;
+  margin: 0;
+  color: var(--retro-cream-dark);
+}
+
+.responsible-gambling-section {
+  background-color: var(--retro-black-soft);
+  border: var(--brutal-border-strong);
+}
+
+.rg-content {
+  line-height: 1.7;
+}
+
+.rg-content h3 {
+  color: var(--retro-gold-light);
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+}
+
+.rg-content ul {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.rg-content li {
+  margin-bottom: 0.4rem;
+  color: var(--retro-cream-dark);
+}

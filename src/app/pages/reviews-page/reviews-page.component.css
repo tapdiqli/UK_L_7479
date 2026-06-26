@@ -1,0 +1,54 @@
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.page-intro {
+  text-align: center;
+}
+
+.page-intro-text {
+  max-width: 680px;
+  margin: 0 auto 1.5rem;
+  color: var(--retro-cream-dark);
+  line-height: 1.7;
+}
+
+.review-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.review-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.review-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--retro-gold-light);
+}
+
+.review-stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--retro-cream-dark);
+}
+
+.reviewer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.reviewer-meta {
+  font-size: 0.78rem;
+  color: var(--retro-cream-dark);
+}

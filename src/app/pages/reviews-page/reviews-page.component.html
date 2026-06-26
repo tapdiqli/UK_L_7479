@@ -1,0 +1,35 @@
+<section class="page-content">
+  <header class="page-intro brutal-card">
+    <h2 class="section-title">User Reviews</h2>
+    <p class="page-intro-text">{{ intro }}</p>
+    <div class="review-stats">
+      @for (stat of stats; track stat.label) {
+        <div class="review-stat">
+          <span class="review-stat-value">{{ stat.value }}</span>
+          <span class="review-stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </header>
+
+  <section class="reviews-section brutal-card">
+    <div class="reviews-grid">
+      @for (review of reviews; track review.name) {
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <span class="reviewer-name">{{ review.name }}</span>
+              <span class="reviewer-meta">{{ review.location }} · {{ review.date }}</span>
+            </div>
+            <div class="review-stars">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <span>{{ star <= review.rating ? '★' : '☆' }}</span>
+              }
+            </div>
+          </div>
+          <p class="review-text">"{{ review.text }}"</p>
+        </div>
+      }
+    </div>
+  </section>
+</section>

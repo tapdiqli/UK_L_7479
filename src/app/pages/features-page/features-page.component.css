@@ -1,0 +1,48 @@
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.page-intro {
+  text-align: center;
+}
+
+.page-intro .section-title {
+  margin-bottom: 1.25rem;
+}
+
+.page-intro-text {
+  max-width: 720px;
+  margin: 0 auto 1.25rem;
+  color: var(--retro-cream-dark);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.page-intro-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.page-intro-list li {
+  color: var(--retro-cream);
+  font-size: 0.92rem;
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.page-intro-list li::before {
+  content: '★';
+  position: absolute;
+  left: 0;
+  color: var(--retro-gold);
+  font-size: 0.7rem;
+  top: 0.2rem;
+}
